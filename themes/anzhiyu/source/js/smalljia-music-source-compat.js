@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const VERSION = "20261021-3";
+  const VERSION = "20261021-3-20261208-1";
   if (window.__smallJiaMusicSourceCompatVersion === VERSION) return;
   window.__smallJiaMusicSourceCompatVersion = VERSION;
 
@@ -32,7 +32,7 @@
 
   const requestProxy = async params => {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT);
+    const timer = setTimeout(() => controller.abort(), params?.types === "url" ? 15000 : FETCH_TIMEOUT);
     try {
       const response = await fetch(buildUrl(PROXY_API, params), {
         signal: controller.signal,
@@ -234,7 +234,7 @@
         if (seq !== this.searchSeq || this.destroyed) return;
         this.searchResults = list;
         this.renderTrackList(this.dom.searchResults, list);
-        this.setSearchStatus?.(list.length ? `找到 ${list.length} 个 QQ音乐结果，点击即可播放` : `QQ音乐没有找到“${query}”`);
+        this.setSearchStatus?.(list.length ? `找到 ${list.length} 个 QQ音乐结果，点击尝试播放` : `QQ音乐没有找到“${query}”`);
       } catch (error) {
         console.warn("SmallJia Music: current Tencent source failed", error);
         if (seq !== this.searchSeq || this.destroyed) return;

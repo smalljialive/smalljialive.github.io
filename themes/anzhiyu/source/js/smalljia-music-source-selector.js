@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const VERSION = "20261021-2";
+  const VERSION = "20261021-2-20261208-1";
   if (window.__smallJiaMusicSourceSelectorVersion === VERSION) return;
   window.__smallJiaMusicSourceSelectorVersion = VERSION;
 
@@ -53,7 +53,7 @@
 
   const requestAt = async (base, params) => {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT);
+    const timer = setTimeout(() => controller.abort(), params?.types === "url" ? 15000 : FETCH_TIMEOUT);
     try {
       const response = await fetch(buildUrl(base, params), {
         signal: controller.signal,

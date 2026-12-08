@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const VERSION = "20261021-2";
+  const VERSION = "20261021-2-20261208-1";
   if (window.__smallJiaMusicSourceRetryVersion === VERSION) return;
   window.__smallJiaMusicSourceRetryVersion = VERSION;
 
@@ -21,7 +21,8 @@
     const hit = cache.get(key);
     if (hit && Date.now() - hit.at < CACHE_TTL) return hit.track ? { ...hit.track, __gdStudio: hit.track.__gdStudio ? { ...hit.track.__gdStudio } : undefined } : null;
     const match = await sourceApi.findPlayableMatch(track);
-    cache.set(key, { at: Date.now(), track: match ? { ...match, __gdStudio: match.__gdStudio ? { ...match.__gdStudio } : undefined } : null });
+    if (match) cache.set(key, { at: Date.now(), track: { ...match, __gdStudio: match.__gdStudio ? { ...match.__gdStudio } : undefined } });
+    else cache.delete(key);
     return match;
   };
 
