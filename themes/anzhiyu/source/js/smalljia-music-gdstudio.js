@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const VERSION = "20261021-qq-search-8";
+  const VERSION = "20261021-qq-search-8-20261208-1";
   if (window.__smallJiaGDStudioProviderVersion === VERSION) return;
   window.__smallJiaGDStudioProviderVersion = VERSION;
 
@@ -52,7 +52,7 @@
     if (source === "tencent") {
       // Send QQ searches, streaming URLs, lyrics and covers directly to the
       // working Supabase endpoint instead of relying on window.fetch rewrites.
-      const payload = await requestAt(QQ_SEARCH_API, params, params?.types === "url" ? 5500 : FETCH_TIMEOUT);
+      const payload = await requestAt(QQ_SEARCH_API, params, params?.types === "url" ? 15000 : FETCH_TIMEOUT);
       if (payload?.error) throw new Error(`QQ Music API: ${payload.error}`);
       return { payload, route: "supabase-tencent" };
     }
